@@ -42,12 +42,33 @@ export default function App() {
   }
 
   function addToCart(product) {
-    setCartItems([...cartItems, product])// Afegim el producte al array de cartItems
-    document.getElementById('modal-detail').close()// Tancam el modal després d'afegir-ho
+    const existingItem = cartItems.find(item => item.id === product.id);
+
+    if (existingItem) { // Si el producte ja està al carro, incrementam la seva quantitat
+      setCartItems(cartItems.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      ));
+    } else {
+      setCartItems([...cartItems, { ...product, quantity: 1 }]);
+    }
+
+    document.getElementById('modal-detail').close();
   }
 
   function deleteFromCart(id) {
-    setCartItems(cartItems.filter(item => item.id !== id))// Eliminam el producte del array de cartItems
+    const existingItem = cartItems.find(item => item.id === id);
+
+    if (existingItem.quantity === 1) {// Si la quantitat és 1, eliminam el producte del carro
+      setCartItems(cartItems.filter(item => item.id !== id));
+    } else {// Si la quantitat és més gran que 1, decrementam la quantitat del producte
+      setCartItems(cartItems.map(item =>
+        item.id === id
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      ));
+    }
   }
 
   //Cada criteri de filtre té la seva pròpia funció per actualitzar l'estat corresponent
