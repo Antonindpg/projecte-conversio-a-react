@@ -1,3 +1,5 @@
+import { FaStar, FaRegStar } from "react-icons/fa";
+
 export default function ModalProduct({ product, closeDialog, addToCart }) {
     return (
         <dialog id="modal-detail" className="modal-detail">
@@ -20,7 +22,18 @@ export default function ModalProduct({ product, closeDialog, addToCart }) {
                             <p className="current-price">{product.price}€</p>
                         )}
                     </div>
+                    <div className="contenedor-valoracion">{/*Contenedor para las valoraciones*/}
+                        <div className="estrellas">
+                            {[1, 2, 3, 4, 5].map((star) => ( //Iteram de 1 a 5 per mostrar cada estrella
+                                star <= product.rating //si l'estrella és menor o igual a la valoració del producte, es mostra una estrella plena, si no, es mostra una estrella buida
+                                    ? <FaStar key={star} className="star-filled" />
+                                    : <FaRegStar key={star} className="star-empty" />
+                            ))}
+                        </div>
+                        <span> {product.reviews} opiniones</span>
+                    </div>
                 </div>
+
             </section>
             <div className="modal-buttons">
                 <button id="btn-close-modal" onClick={closeDialog}>Cerrar</button>

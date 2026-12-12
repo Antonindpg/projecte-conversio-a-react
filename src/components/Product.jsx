@@ -1,3 +1,4 @@
+import { FaStar, FaRegStar } from "react-icons/fa";
 export default function Product({ id, name, price, discount, rating, reviews, image, viewModal }) {
     return (
         <article className="product-card" onClick={() => viewModal(id)}>{/*Esta es una de las cards para los productos*/}
@@ -19,7 +20,13 @@ export default function Product({ id, name, price, discount, rating, reviews, im
                     )}
                 </div>
                 <div className="contenedor-valoracion">{/*Contenedor para las valoraciones*/}
-                    <span>{rating}/5*</span><br />
+                    <div className="estrellas">
+                        {[1, 2, 3, 4, 5].map((star) => ( //Iteram de 1 a 5 per mostrar cada estrella
+                            star <= rating //si l'estrella és menor o igual a la valoració del producte, es mostra una estrella plena, si no, es mostra una estrella buida
+                                ? <FaStar key={star} className="star-filled" />
+                                : <FaRegStar key={star} className="star-empty" />
+                        ))}
+                    </div>
                     <span> {reviews} opiniones</span>
                 </div>
             </div>

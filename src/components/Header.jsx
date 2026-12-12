@@ -64,17 +64,7 @@ export default function Header({resetSearch, handleSearch, handleCategory, handl
                 </section>
 
                 {/* Botones */}
-                <section className="top-bar-right">
-                    <button type="button" className="buscar-ia btn-d">
-                        <i className="fa-solid fa-user"></i> Buscar con IA
-                    </button>
-
-                    <a href="#">
-                        <button type="button" className="mi-cuenta btn-d">
-                            <i className="fa-solid fa-user"></i> Mi cuenta
-                        </button>
-                    </a>
-
+                <section className="botones">
                     <div className="cart-wrapper">
 
                         <input type="checkbox" id="cart-toggle" className="cart-check" />

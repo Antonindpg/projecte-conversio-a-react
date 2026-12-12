@@ -47,7 +47,7 @@ export default function App() {
     if (existingItem) { // Si el producte ja està al carro, incrementam la seva quantitat
       setCartItems(cartItems.map(item =>
         item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: item.quantity + 1 }//Al producte de cartItem se li dona un camp de quantitat que s'incrementa en 1
           : item
       ));
     } else {
